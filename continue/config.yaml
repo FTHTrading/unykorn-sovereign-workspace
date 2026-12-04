@@ -1,0 +1,90 @@
+name: UnyKorn Sovereign RTX 5090
+version: 2.0.0
+schema: v1
+
+models:
+  - name: Qwen 3.8 Abliterated 64k (RTX 5090)
+    provider: ollama
+    model: qwen3.8-abliterated-64k:latest
+    apiBase: http://127.0.0.1:11434
+    roles:
+      - chat
+      - edit
+      - apply
+
+  - name: Qwen3 30B-A3B MoE (RTX 5090)
+    provider: ollama
+    model: qwen3:30b-a3b
+    apiBase: http://127.0.0.1:11434
+    roles:
+      - chat
+      - edit
+      - apply
+
+  - name: Qwen 2.5 Coder 32B (RTX 5090)
+    provider: ollama
+    model: qwen2.5-coder:32b
+    apiBase: http://127.0.0.1:11434
+    roles:
+      - chat
+      - edit
+      - apply
+
+  - name: DeepSeek R1 14B Abliterated (RTX 5090)
+    provider: ollama
+    model: huihui_ai/deepseek-r1-abliterated:14b
+    apiBase: http://127.0.0.1:11434
+    roles:
+      - chat
+
+  - name: Qwen 2.5 Coder 14B (Fast GPU + Autocomplete)
+    provider: ollama
+    model: qwen2.5-coder:14b
+    apiBase: http://127.0.0.1:11434
+    roles:
+      - chat
+      - edit
+      - apply
+      - autocomplete
+
+  - name: Qwen 2.5 7B (Ultra-Fast GPU)
+    provider: ollama
+    model: qwen2.5:7b
+    apiBase: http://127.0.0.1:11434
+    roles:
+      - chat
+
+  - name: Hermes Orchestrator (Local Router :4000)
+    provider: openai
+    model: hermes-orchestrator
+    apiBase: http://127.0.0.1:4000/v1
+    apiKey: local-sovereign
+    roles:
+      - chat
+      - edit
+      - apply
+
+  - name: Hermes Coder (Local Router :4000)
+    provider: openai
+    model: hermes-coder
+    apiBase: http://127.0.0.1:4000/v1
+    apiKey: local-sovereign
+    roles:
+      - chat
+      - edit
+      - apply
+
+  - name: Nomic Embed Text (Local GPU)
+    provider: ollama
+    model: nomic-embed-text:latest
+    apiBase: http://127.0.0.1:11434
+    roles:
+      - embed
+
+mcpServers:
+  - name: unykorn-control
+    command: node
+    args:
+      - C:\Users\Kevan\unykorn-control\control\unykorn-mcp-server.js
+    env:
+      HF_HOME: C:\Users\Kevan\.cache\huggingface

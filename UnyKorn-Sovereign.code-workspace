@@ -1,0 +1,107 @@
+{
+  "folders": [
+    {
+      "name": "01 - UnyKorn Brain (Vault & Guardrails)",
+      "path": "C:\\Unykorn-Brain"
+    },
+    {
+      "name": "02 - UnyKorn Control (API, MCP & Agents)",
+      "path": "C:\\Users\\Kevan\\unykorn-control"
+    },
+    {
+      "name": "03 - OBLITERATUS (RTX 5090 Weight Lab)",
+      "path": "C:\\Users\\Kevan\\OBLITERATUS"
+    },
+    {
+      "name": "04 - Active Dev Repos",
+      "path": "C:\\Users\\Kevan\\dev"
+    },
+    {
+      "name": "05 - UnyKorn Electron (Desktop Cockpit)",
+      "path": "C:\\unykorn-electron"
+    }
+  ],
+  "settings": {
+    "window.title": "DIGITALGIANT // UnyKorn Sovereign Command — ${activeEditorShort}",
+    "editor.fontSize": 14,
+    "editor.lineHeight": 22,
+    "terminal.integrated.fontSize": 13,
+    "terminal.integrated.defaultProfile.windows": "PowerShell",
+    "terminal.integrated.env.windows": {
+      "HF_HOME": "C:\\Users\\Kevan\\.cache\\huggingface",
+      "PYTHONUTF8": "1",
+      "OLLAMA_FLASH_ATTENTION": "1",
+      "OLLAMA_KV_CACHE_TYPE": "q8_0",
+      "OLLAMA_MAX_LOADED_MODELS": "2",
+      "OLLAMA_NUM_GPU": "99",
+      "PATH": "C:\\Users\\Kevan\\AppData\\Local\\Programs\\Ollama;C:\\Users\\Kevan\\AppData\\Roaming\\npm;${env:PATH}"
+    },
+    "workbench.colorCustomizations": {
+      "titleBar.activeBackground": "#0a0a0c",
+      "titleBar.activeForeground": "#f4f4f6",
+      "statusBar.background": "#120c08",
+      "statusBar.foreground": "#ff9642",
+      "activityBar.activeBorder": "#F5750D"
+    },
+    "files.exclude": {
+      "**/.chroma_db": true,
+      "**/node_modules": true,
+      "**/.venv": false
+    }
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Sovereign: Full Health & Guardrails Check",
+        "type": "shell",
+        "command": "node C:\\Unykorn-Brain\\_ops\\sovereign-guardrails.mjs",
+        "group": "test",
+        "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+        "problemMatcher": []
+      },
+      {
+        "label": "Sovereign: Bounded Self-Repair",
+        "type": "shell",
+        "command": "node C:\\Unykorn-Brain\\_ops\\sovereign-guardrails.mjs --repair",
+        "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+        "problemMatcher": []
+      },
+      {
+        "label": "Sovereign: GPU & Ollama VRAM Status",
+        "type": "shell",
+        "command": "nvidia-smi --query-gpu=name,memory.used,memory.free,memory.total,utilization.gpu,temperature.gpu --format=csv; ollama ps",
+        "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+        "problemMatcher": []
+      },
+      {
+        "label": "Sovereign: PM2 44-Process Fleet Status",
+        "type": "shell",
+        "command": "pm2 list",
+        "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+        "problemMatcher": []
+      },
+      {
+        "label": "Sovereign: Clear LM Studio & Prep RTX 5090",
+        "type": "shell",
+        "command": "Get-Process -Name 'LM Studio*' -ErrorAction SilentlyContinue | Stop-Process -Force; node C:\\Unykorn-Brain\\_ops\\sovereign-guardrails.mjs --preflight=abliteration",
+        "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+        "problemMatcher": []
+      },
+      {
+        "label": "Sovereign: OBLITERATUS RTX 5090 Shell",
+        "type": "shell",
+        "command": "cd C:\\Users\\Kevan\\OBLITERATUS; .\\.venv\\Scripts\\Activate.ps1; python -c \"import torch, obliteratus; print('READY:', torch.__version__, 'CUDA:', torch.cuda.is_available(), torch.cuda.get_device_name(0))\"; obliteratus --help",
+        "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+        "problemMatcher": []
+      },
+      {
+        "label": "Sovereign: Launch UnyKorn Electron Cockpit",
+        "type": "shell",
+        "command": "Start-Process -FilePath 'C:\\unykorn-electron\\start.cmd' -WorkingDirectory 'C:\\unykorn-electron'",
+        "presentation": { "reveal": "silent" },
+        "problemMatcher": []
+      }
+    ]
+  }
+}

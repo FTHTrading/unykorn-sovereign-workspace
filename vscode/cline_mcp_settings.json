@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "unykorn-control": {
+      "command": "node",
+      "args": [
+        "C:\\Users\\Kevan\\unykorn-control\\control\\unykorn-mcp-server.js"
+      ],
+      "env": {
+        "HF_HOME": "C:\\Users\\Kevan\\.cache\\huggingface"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "get_system_telemetry",
+        "probe_web3_chains",
+        "list_a2a_tasks",
+        "list_deliverables",
+        "query_x402_catalog"
+      ]
+    }
+  }
+}

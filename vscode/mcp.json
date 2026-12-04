@@ -1,0 +1,25 @@
+{
+  "inputs": [],
+  "servers": {
+    "unykorn-control": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "C:\\Users\\Kevan\\unykorn-control\\control\\unykorn-mcp-server.js"
+      ],
+      "env": {
+        "HF_HOME": "C:\\Users\\Kevan\\.cache\\huggingface"
+      }
+    },
+    "evalstate/hf-mcp-server": {
+      "gallery": "https://api.mcp.github.com/2025-09-15/v0/servers/1094d85c-b89b-4a7b-a4da-74718f67d839",
+      "type": "http",
+      "version": "1.0.0",
+      "url": "https://huggingface.co/mcp?login"
+    },
+    "maple-docs": {
+      "type": "http",
+      "url": "https://docs.maple.finance/~gitbook/mcp"
+    }
+  }
+}
