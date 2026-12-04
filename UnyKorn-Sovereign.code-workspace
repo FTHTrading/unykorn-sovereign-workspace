@@ -85,6 +85,7 @@
     },
     "solidity.compileUsingRemoteVersion": "latest",
     "solidity.formatter": "forge",
+    "python.terminal.useEnvFile": true,
     "files.exclude": {
       "**/.chroma_db": true,
       "**/node_modules": true,
