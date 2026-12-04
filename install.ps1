@@ -25,6 +25,7 @@ New-Item -ItemType Directory -Path $OpsRoot, $DevOpsDir, $AssetsDir -Force | Out
 
 Copy-Item (Join-Path $RepoRoot "UnyKorn-Sovereign.code-workspace") (Join-Path $BrainRoot "UnyKorn-Sovereign.code-workspace") -Force
 Copy-Item (Join-Path $RepoRoot "ops\sovereign-guardrails.mjs") (Join-Path $OpsRoot "sovereign-guardrails.mjs") -Force
+Copy-Item (Join-Path $RepoRoot "ops\sovereign-prompt-compiler.mjs") (Join-Path $OpsRoot "sovereign-prompt-compiler.mjs") -Force
 Copy-Item (Join-Path $RepoRoot "ops\SOVEREIGN-GPU-NERVE-STACK.md") (Join-Path $DevOpsDir "SOVEREIGN-GPU-NERVE-STACK.md") -Force
 Copy-Item (Join-Path $RepoRoot "registry\deployed-registry.json") (Join-Path $OpsRoot "deployed-registry.json") -Force
 New-Item -ItemType Directory -Path (Join-Path $OpsRoot "aws"), (Join-Path $OpsRoot "ci") -Force | Out-Null

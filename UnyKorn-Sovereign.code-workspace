@@ -267,6 +267,20 @@
         "command": "aws ec2 describe-instances --region us-east-1 --query \"Reservations[].Instances[].{ID:InstanceId,Type:InstanceType,State:State.Name,IP:PublicIpAddress,Name:Tags[?Key=='Name']|[0].Value}\" --output table",
         "presentation": { "reveal": "always", "panel": "shared", "clear": true },
         "problemMatcher": []
+      },
+      {
+        "label": "Sovereign: Compile Conversation -> Elite Build Prompt",
+        "type": "shell",
+        "command": "node C:\\Unykorn-Brain\\_ops\\sovereign-prompt-compiler.mjs \"${input:desiredOutcome}\"",
+        "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+        "problemMatcher": []
+      }
+    ],
+    "inputs": [
+      {
+        "id": "desiredOutcome",
+        "type": "promptString",
+        "description": "Describe your desired outcome or raw conversation (compiled into an Elite Cross-Checked Build Prompt via RTX 5090 + Live Registry)"
       }
     ]
   }
