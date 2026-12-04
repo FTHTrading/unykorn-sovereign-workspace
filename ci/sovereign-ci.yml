@@ -1,0 +1,66 @@
+name: UnyKorn Sovereign CI (Foundry + Rust + Secret Hygiene)
+
+on:
+  pull_request:
+  push:
+    branches: [ main, "feat/**", "fix/**" ]
+
+jobs:
+  secret-hygiene:
+    name: Secret Hygiene Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan for leaked private keys or live tokens
+        run: |
+          if grep -rnE "sk_live_|sk-ant-|ghp_|gho_|AKIA[0-9A-Z]{16}|BEGIN (RSA|EC|OPENSSH) PRIVATE KEY" --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=target . ; then
+            echo "::error::Potential secret detected in repository!"
+            exit 1
+          fi
+          echo "Secret hygiene clean."
+
+  foundry:
+    name: Solidity Foundry Build & Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Detect foundry.toml
+        id: detect
+        run: |
+          if [ -f foundry.toml ] || [ -f contracts/foundry.toml ]; then
+            echo "has_foundry=true" >> $GITHUB_OUTPUT
+          else
+            echo "has_foundry=false" >> $GITHUB_OUTPUT
+          fi
+      - name: Install Foundry
+        if: steps.detect.outputs.has_foundry == 'true'
+        uses: foundry-rs/foundry-toolchain@v1
+      - name: Run forge build & forge test
+        if: steps.detect.outputs.has_foundry == 'true'
+        run: |
+          if [ -f foundry.toml ]; then
+            forge build && forge test -vvv
+          elif [ -f contracts/foundry.toml ]; then
+            cd contracts && forge build && forge test -vvv
+          fi
+
+  rust:
+    name: Rust Cargo Test & Clippy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Detect Cargo.toml
+        id: detect
+        run: |
+          if [ -f Cargo.toml ]; then
+            echo "has_cargo=true" >> $GITHUB_OUTPUT
+          else
+            echo "has_cargo=false" >> $GITHUB_OUTPUT
+          fi
+      - name: Run cargo test & clippy
+        if: steps.detect.outputs.has_cargo == 'true'
+        run: |
+          cargo test --all-targets
+          cargo clippy --all-targets -- -D warnings

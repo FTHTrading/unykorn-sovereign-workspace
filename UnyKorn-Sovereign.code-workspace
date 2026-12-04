@@ -245,6 +245,20 @@
         "options": { "cwd": "C:\\Users\\Kevan\\unykorn-vault-signer" },
         "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
         "problemMatcher": []
+      },
+      {
+        "label": "Desk: View Canonical Deployed-Asset & SKR Registry",
+        "type": "shell",
+        "command": "Get-Content C:\\Unykorn-Brain\\_ops\\deployed-registry.json",
+        "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+        "problemMatcher": []
+      },
+      {
+        "label": "AWS: List EC2 GPU / Remote Nodes (us-east-1)",
+        "type": "shell",
+        "command": "aws ec2 describe-instances --region us-east-1 --query \"Reservations[].Instances[].{ID:InstanceId,Type:InstanceType,State:State.Name,IP:PublicIpAddress,Name:Tags[?Key=='Name']|[0].Value}\" --output table",
+        "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+        "problemMatcher": []
       }
     ]
   }

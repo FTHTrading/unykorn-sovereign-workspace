@@ -1,0 +1,62 @@
+{
+  "schema": "unykorn.deployed-registry.v1",
+  "updated_at": "2026-12-04T04:16:00-05:00",
+  "entity": {
+    "name": "UnyKorn LLC",
+    "jurisdiction": "Wyoming, USA",
+    "custody_model": "non_custodial_rails_only"
+  },
+  "chains": {
+    "base_mainnet": {
+      "caip2": "eip155:8453",
+      "chain_id": 8453,
+      "rpc": "https://base-rpc.publicnode.com",
+      "usdc": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "status": "ONLINE"
+    },
+    "unykorn_record_chain": {
+      "caip2": "eip155:37332",
+      "chain_id": 37332,
+      "gate_url": "https://chain.unykorn.ai/gate",
+      "explorer_url": "https://rpc.unykorn.org",
+      "status": "ONLINE"
+    }
+  },
+  "sovereign_rails": {
+    "genesis402_x402": "https://twin.unykorn.org/status",
+    "brokers_portal": "https://brokers.unykorn.org/me",
+    "sovereign_os_demo": "https://unykorn-sovereign-demo.kevanbtc.workers.dev/"
+  },
+  "local_operator_desk": {
+    "host": "DIGITALGIANT",
+    "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU (24463 MiB)",
+    "hf_home": "C:\\Users\\Kevan\\.cache\\huggingface",
+    "endpoints": {
+      "ollama_gpu": "http://127.0.0.1:11434/v1",
+      "openclaw_gateway": "http://127.0.0.1:18789/health",
+      "openclaw_nerve": "http://127.0.0.1:3080/health",
+      "hermes_router": "http://127.0.0.1:4000/v1",
+      "control_api": "http://127.0.0.1:4402/health",
+      "chuck_avatar": "http://127.0.0.1:4403/",
+      "command_center": "http://127.0.0.1:4410/health",
+      "war_room": "http://127.0.0.1:8765/",
+      "unykorn_brain": "http://127.0.0.1:8796/"
+    },
+    "vault_signer": "C:\\Users\\Kevan\\unykorn-vault-signer",
+    "obliteratus_venv": "C:\\Users\\Kevan\\OBLITERATUS\\.venv"
+  },
+  "solidity_projects": [
+    "C:\\Users\\Kevan\\dev\\smart-contract-builder",
+    "C:\\Users\\Kevan\\X20m",
+    "C:\\Users\\Kevan\\dev\\unykorn-rwa-os",
+    "C:\\Users\\Kevan\\dev\\flashrouter",
+    "C:\\Users\\Kevan\\dev\\finance\\fth-gold-token",
+    "C:\\Users\\Kevan\\dev\\unykorn-sovereign-ledger",
+    "C:\\Users\\Kevan\\.gemini\\antigravity\\scratch\\helios-digital"
+  ],
+  "rust_projects": [
+    "C:\\Users\\Kevan\\dev\\blockchain\\unykorn-dna-engine",
+    "C:\\Users\\Kevan\\dev\\blockchain\\donkai-core"
+  ],
+  "skr_commitments": []
+}
