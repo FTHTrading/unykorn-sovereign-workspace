@@ -218,6 +218,13 @@
         "problemMatcher": []
       },
       {
+        "label": "Desk: Launch Kal + Hobbs + Finn Floating Trio",
+        "type": "shell",
+        "command": "Start-Process -FilePath 'C:\\Users\\Kevan\\unykorn-control\\node_modules\\electron\\dist\\electron.exe' -ArgumentList 'C:\\Users\\Kevan\\unykorn-control\\command-center\\launch-avatar.cjs --persona=trio --with-home' -WorkingDirectory 'C:\\Users\\Kevan\\unykorn-control\\command-center'",
+        "presentation": { "reveal": "silent" },
+        "problemMatcher": []
+      },
+      {
         "label": "Desk: Open Command Center (:4410) + War Room (:8765) + Brain (:8796)",
         "type": "shell",
         "command": "Start-Process 'http://127.0.0.1:4410/'; Start-Process 'http://127.0.0.1:8765/'; Start-Process 'http://127.0.0.1:8796/'",
