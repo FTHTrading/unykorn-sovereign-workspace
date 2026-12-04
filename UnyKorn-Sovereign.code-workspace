@@ -53,7 +53,11 @@
       "path": "C:\\Users\\Kevan\\dev\\blockchain\\donkai-core"
     },
     {
-      "name": "14 - All Active Dev Repos",
+      "name": "14 - UnyKorn Vault Signer (Passphrase Mint/Move Gate)",
+      "path": "C:\\Users\\Kevan\\unykorn-vault-signer"
+    },
+    {
+      "name": "15 - All Active Dev Repos",
       "path": "C:\\Users\\Kevan\\dev"
     }
   ],
@@ -203,6 +207,43 @@
         "command": "cargo clippy --all-targets -- -D warnings",
         "options": { "cwd": "${workspaceFolder}" },
         "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+        "problemMatcher": []
+      },
+      {
+        "label": "Desk: Launch UnyKorn Control Operator Desk",
+        "type": "shell",
+        "command": "Start-Process -FilePath 'C:\\Users\\Kevan\\unykorn-control\\Unykorn Control.cmd' -WorkingDirectory 'C:\\Users\\Kevan\\unykorn-control'",
+        "presentation": { "reveal": "silent" },
+        "problemMatcher": []
+      },
+      {
+        "label": "Desk: Open Command Center (:4410) + War Room (:8765) + Brain (:8796)",
+        "type": "shell",
+        "command": "Start-Process 'http://127.0.0.1:4410/'; Start-Process 'http://127.0.0.1:8765/'; Start-Process 'http://127.0.0.1:8796/'",
+        "presentation": { "reveal": "silent" },
+        "problemMatcher": []
+      },
+      {
+        "label": "Desk: Open Chuck 3D Desk Avatar (:4403)",
+        "type": "shell",
+        "command": "Start-Process 'http://127.0.0.1:4403/'",
+        "presentation": { "reveal": "silent" },
+        "problemMatcher": []
+      },
+      {
+        "label": "Vault Signer: Test Signer Health (Zero Raw Keys)",
+        "type": "shell",
+        "command": "npm test",
+        "options": { "cwd": "C:\\Users\\Kevan\\unykorn-vault-signer" },
+        "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+        "problemMatcher": []
+      },
+      {
+        "label": "Vault Signer: Interactive Passphrase Signing Shell",
+        "type": "shell",
+        "command": "Write-Host '=== UNYKORN VAULT SIGNER (INTERACTIVE PASSPHRASE SHELL) ===' -ForegroundColor DarkYellow; Write-Host 'Passphrases stay strictly inside this local terminal (never in LLM chat).'; Get-ChildItem C:\\Users\\Kevan\\unykorn-vault-signer\\bin, C:\\Users\\Kevan\\unykorn-vault-signer\\scripts -ErrorAction SilentlyContinue | Select-Object Name",
+        "options": { "cwd": "C:\\Users\\Kevan\\unykorn-vault-signer" },
+        "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
         "problemMatcher": []
       }
     ]

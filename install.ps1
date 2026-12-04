@@ -43,8 +43,10 @@ function Install-ConfigWithBackup($Source, $Dest) {
 Install-ConfigWithBackup (Join-Path $RepoRoot "continue\config.yaml") "$env:USERPROFILE\.continue\config.yaml"
 Install-ConfigWithBackup (Join-Path $RepoRoot "solidity\SOLIDITY-BUILDER-RULES.md") "$env:USERPROFILE\.continue\rules\unykorn-solidity.md"
 Install-ConfigWithBackup (Join-Path $RepoRoot "rust\RUST-PQC-SKR-BUILDER-RULES.md") "$env:USERPROFILE\.continue\rules\unykorn-rust-pqc-skr.md"
+Install-ConfigWithBackup (Join-Path $RepoRoot "operator\OPERATOR-DESK-AND-SIGNER-RULES.md") "$env:USERPROFILE\.continue\rules\unykorn-operator-desk.md"
 Install-ConfigWithBackup (Join-Path $RepoRoot "solidity\SOLIDITY-BUILDER-RULES.md") (Join-Path $BrainRoot ".clinerules")
 Add-Content -Path (Join-Path $BrainRoot ".clinerules") -Value ("`n`n" + (Get-Content (Join-Path $RepoRoot "rust\RUST-PQC-SKR-BUILDER-RULES.md") -Raw))
+Add-Content -Path (Join-Path $BrainRoot ".clinerules") -Value ("`n`n" + (Get-Content (Join-Path $RepoRoot "operator\OPERATOR-DESK-AND-SIGNER-RULES.md") -Raw))
 Install-ConfigWithBackup (Join-Path $RepoRoot "solidity\NEW-CONTRACT-INTAKE.md") (Join-Path $OpsRoot "NEW-CONTRACT-INTAKE.md")
 Install-ConfigWithBackup (Join-Path $RepoRoot "rust\NEW-SKR-ASSET-INTAKE.md") (Join-Path $OpsRoot "NEW-SKR-ASSET-INTAKE.md")
 Install-ConfigWithBackup (Join-Path $RepoRoot "vscode\mcp.json") "$env:APPDATA\Code\User\mcp.json"
