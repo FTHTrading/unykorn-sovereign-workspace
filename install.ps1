@@ -42,8 +42,11 @@ function Install-ConfigWithBackup($Source, $Dest) {
 
 Install-ConfigWithBackup (Join-Path $RepoRoot "continue\config.yaml") "$env:USERPROFILE\.continue\config.yaml"
 Install-ConfigWithBackup (Join-Path $RepoRoot "solidity\SOLIDITY-BUILDER-RULES.md") "$env:USERPROFILE\.continue\rules\unykorn-solidity.md"
+Install-ConfigWithBackup (Join-Path $RepoRoot "rust\RUST-PQC-SKR-BUILDER-RULES.md") "$env:USERPROFILE\.continue\rules\unykorn-rust-pqc-skr.md"
 Install-ConfigWithBackup (Join-Path $RepoRoot "solidity\SOLIDITY-BUILDER-RULES.md") (Join-Path $BrainRoot ".clinerules")
+Add-Content -Path (Join-Path $BrainRoot ".clinerules") -Value ("`n`n" + (Get-Content (Join-Path $RepoRoot "rust\RUST-PQC-SKR-BUILDER-RULES.md") -Raw))
 Install-ConfigWithBackup (Join-Path $RepoRoot "solidity\NEW-CONTRACT-INTAKE.md") (Join-Path $OpsRoot "NEW-CONTRACT-INTAKE.md")
+Install-ConfigWithBackup (Join-Path $RepoRoot "rust\NEW-SKR-ASSET-INTAKE.md") (Join-Path $OpsRoot "NEW-SKR-ASSET-INTAKE.md")
 Install-ConfigWithBackup (Join-Path $RepoRoot "vscode\mcp.json") "$env:APPDATA\Code\User\mcp.json"
 Install-ConfigWithBackup (Join-Path $RepoRoot "vscode\cline_mcp_settings.json") "$env:APPDATA\Code\User\globalStorage\saoudrizwan.claude-dev\settings\cline_mcp_settings.json"
 Install-ConfigWithBackup (Join-Path $RepoRoot "vscode\roo_mcp_settings.json") "$env:APPDATA\Code\User\globalStorage\rooveterinaryinc.roo-cline\settings\mcp_settings.json"

@@ -45,7 +45,15 @@
       "path": "C:\\Users\\Kevan\\.gemini\\antigravity\\scratch\\helios-digital"
     },
     {
-      "name": "12 - All Active Dev Repos",
+      "name": "12 - UnyKorn Quantum DNA Engine (Rust)",
+      "path": "C:\\Users\\Kevan\\dev\\blockchain\\unykorn-dna-engine"
+    },
+    {
+      "name": "13 - Donkai Core (Rust)",
+      "path": "C:\\Users\\Kevan\\dev\\blockchain\\donkai-core"
+    },
+    {
+      "name": "14 - All Active Dev Repos",
       "path": "C:\\Users\\Kevan\\dev"
     }
   ],
@@ -170,6 +178,31 @@
         "type": "shell",
         "command": "anvil --host 127.0.0.1 --port 8545",
         "presentation": { "reveal": "always", "panel": "dedicated" },
+        "problemMatcher": []
+      },
+      {
+        "label": "Rust: Test Active Crate (cargo test)",
+        "type": "shell",
+        "command": "cargo test",
+        "options": { "cwd": "${workspaceFolder}" },
+        "group": "test",
+        "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+        "problemMatcher": []
+      },
+      {
+        "label": "Rust: Test UnyKorn Quantum DNA Engine",
+        "type": "shell",
+        "command": "cargo test",
+        "options": { "cwd": "C:\\Users\\Kevan\\dev\\blockchain\\unykorn-dna-engine" },
+        "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+        "problemMatcher": []
+      },
+      {
+        "label": "Rust: Strict Clippy Audit (cargo clippy)",
+        "type": "shell",
+        "command": "cargo clippy --all-targets -- -D warnings",
+        "options": { "cwd": "${workspaceFolder}" },
+        "presentation": { "reveal": "always", "panel": "shared", "clear": true },
         "problemMatcher": []
       }
     ]
