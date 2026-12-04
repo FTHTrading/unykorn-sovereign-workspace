@@ -285,6 +285,13 @@
         "command": "powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Unykorn-Brain\\_ops\\launch-system.ps1 -NoOpenUI",
         "presentation": { "reveal": "always", "panel": "shared", "clear": true },
         "problemMatcher": []
+      },
+      {
+        "label": "Sovereign: Scaffold .protocol/ Into Active Repo",
+        "type": "shell",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Unykorn-Brain\\_ops\\init-protocol.ps1 -TargetRepo \"${workspaceFolder}\"",
+        "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+        "problemMatcher": []
       }
     ],
     "inputs": [

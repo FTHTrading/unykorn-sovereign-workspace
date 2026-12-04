@@ -15,3 +15,7 @@
    - **Feature Branch Only** (never modify `main` directly)
    - **Kevan Hold Rule (`APPROVE <id>`)** & **Passphrase Isolation** (`C:\Users\Kevan\unykorn-vault-signer`)
 4. **Verify Before Done:** Run `forge test -vvv` / `cargo test` / `cargo clippy` / `node --test` + secret hygiene scan and report real pass/fail output.
+5. **Enforce P1–P6 & Two-Tier Routing:**
+   - **P1** Audit Before Intent (`.protocol/audit.json`) · **P2** Spec-as-Source & Context Flush (`GOAL-LEDGER.md`) · **P3** Contract-First Adapter (`/health`, `/capabilities`, `/execute`) · **P4** Stateless Subagents (`history: NONE`) · **P5** `REQ-ID` Traceability & Proof-Before-Done (`.protocol/verify.ps1`) · **P6** Dual Hold Gates (**Gate A** before code, **Gate B** before merge/deploy) + 1-click launcher.
+   - Use Full P1–P6 for production/multi-repo/money/credentials; Fast-Track Micro-Spec (5-line REQ + stateless build + test) ONLY for isolated single-file utilities.
+   - Drop `.protocol/` into any repo with: `powershell -ExecutionPolicy Bypass -File C:\Unykorn-Brain\_ops\init-protocol.ps1 -TargetRepo <path>`.

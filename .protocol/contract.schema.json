@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unykorn.org/schemas/sovereign-adapter-contract.v1.json",
+  "title": "UnyKorn Sovereign Adapter Contract (P3)",
+  "description": "Strict schema for the 3 mandatory adapter primitives: /health, /capabilities, /execute",
+  "type": "object",
+  "properties": {
+    "health_response": {
+      "type": "object",
+      "required": ["ok", "service", "checked_at"],
+      "properties": {
+        "ok": { "type": "boolean" },
+        "service": { "type": "string" },
+        "port": { "type": "integer" },
+        "checked_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "capabilities_response": {
+      "type": "object",
+      "required": ["ok", "service", "allowed_actions", "hold_rule_enforced"],
+      "properties": {
+        "ok": { "type": "boolean" },
+        "service": { "type": "string" },
+        "allowed_actions": { "type": "array", "items": { "type": "string" } },
+        "blocked_without_approval": { "type": "array", "items": { "type": "string" } },
+        "hold_rule_enforced": { "type": "boolean", "const": true }
+      }
+    },
+    "execute_request": {
+      "type": "object",
+      "required": ["action"],
+      "additionalProperties": false,
+      "properties": {
+        "action": { "type": "string", "minLength": 1 },
+        "req_id": { "type": "string", "pattern": "^REQ-[0-9]+$" },
+        "params": { "type": "object" }
+      }
+    }
+  }
+}
