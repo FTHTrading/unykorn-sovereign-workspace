@@ -41,6 +41,9 @@ function Install-ConfigWithBackup($Source, $Dest) {
 }
 
 Install-ConfigWithBackup (Join-Path $RepoRoot "continue\config.yaml") "$env:USERPROFILE\.continue\config.yaml"
+Install-ConfigWithBackup (Join-Path $RepoRoot "solidity\SOLIDITY-BUILDER-RULES.md") "$env:USERPROFILE\.continue\rules\unykorn-solidity.md"
+Install-ConfigWithBackup (Join-Path $RepoRoot "solidity\SOLIDITY-BUILDER-RULES.md") (Join-Path $BrainRoot ".clinerules")
+Install-ConfigWithBackup (Join-Path $RepoRoot "solidity\NEW-CONTRACT-INTAKE.md") (Join-Path $OpsRoot "NEW-CONTRACT-INTAKE.md")
 Install-ConfigWithBackup (Join-Path $RepoRoot "vscode\mcp.json") "$env:APPDATA\Code\User\mcp.json"
 Install-ConfigWithBackup (Join-Path $RepoRoot "vscode\cline_mcp_settings.json") "$env:APPDATA\Code\User\globalStorage\saoudrizwan.claude-dev\settings\cline_mcp_settings.json"
 Install-ConfigWithBackup (Join-Path $RepoRoot "vscode\roo_mcp_settings.json") "$env:APPDATA\Code\User\globalStorage\rooveterinaryinc.roo-cline\settings\mcp_settings.json"

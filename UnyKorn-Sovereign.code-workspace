@@ -13,16 +13,44 @@
       "path": "C:\\Users\\Kevan\\OBLITERATUS"
     },
     {
-      "name": "04 - Active Dev Repos",
-      "path": "C:\\Users\\Kevan\\dev"
+      "name": "04 - UnyKorn Electron (Desktop Cockpit)",
+      "path": "C:\\unykorn-electron"
     },
     {
-      "name": "05 - UnyKorn Electron (Desktop Cockpit)",
-      "path": "C:\\unykorn-electron"
+      "name": "05 - Smart Contract Builder (Foundry Factory)",
+      "path": "C:\\Users\\Kevan\\dev\\smart-contract-builder"
+    },
+    {
+      "name": "06 - X20m Contracts",
+      "path": "C:\\Users\\Kevan\\X20m"
+    },
+    {
+      "name": "07 - UnyKorn RWA OS Contracts",
+      "path": "C:\\Users\\Kevan\\dev\\unykorn-rwa-os"
+    },
+    {
+      "name": "08 - FlashRouter Contracts",
+      "path": "C:\\Users\\Kevan\\dev\\flashrouter"
+    },
+    {
+      "name": "09 - FTH Gold Token",
+      "path": "C:\\Users\\Kevan\\dev\\finance\\fth-gold-token"
+    },
+    {
+      "name": "10 - UnyKorn Sovereign Ledger",
+      "path": "C:\\Users\\Kevan\\dev\\unykorn-sovereign-ledger"
+    },
+    {
+      "name": "11 - Helios Digital (Base Contracts)",
+      "path": "C:\\Users\\Kevan\\.gemini\\antigravity\\scratch\\helios-digital"
+    },
+    {
+      "name": "12 - All Active Dev Repos",
+      "path": "C:\\Users\\Kevan\\dev"
     }
   ],
   "settings": {
-    "window.title": "DIGITALGIANT // UnyKorn Sovereign Command — ${activeEditorShort}",
+    "window.title": "DIGITALGIANT // UnyKorn Sovereign & Solidity Command — ${activeEditorShort}",
     "editor.fontSize": 14,
     "editor.lineHeight": 22,
     "terminal.integrated.fontSize": 13,
@@ -34,7 +62,7 @@
       "OLLAMA_KV_CACHE_TYPE": "q8_0",
       "OLLAMA_MAX_LOADED_MODELS": "2",
       "OLLAMA_NUM_GPU": "99",
-      "PATH": "C:\\Users\\Kevan\\AppData\\Local\\Programs\\Ollama;C:\\Users\\Kevan\\AppData\\Roaming\\npm;${env:PATH}"
+      "PATH": "C:\\Users\\Kevan\\.foundry\\bin;C:\\Users\\Kevan\\.cargo\\bin;C:\\Users\\Kevan\\AppData\\Local\\Programs\\Ollama;C:\\Users\\Kevan\\AppData\\Roaming\\npm;${env:PATH}"
     },
     "workbench.colorCustomizations": {
       "titleBar.activeBackground": "#0a0a0c",
@@ -43,6 +71,8 @@
       "statusBar.foreground": "#ff9642",
       "activityBar.activeBorder": "#F5750D"
     },
+    "solidity.compileUsingRemoteVersion": "latest",
+    "solidity.formatter": "forge",
     "files.exclude": {
       "**/.chroma_db": true,
       "**/node_modules": true,
@@ -100,6 +130,46 @@
         "type": "shell",
         "command": "Start-Process -FilePath 'C:\\unykorn-electron\\start.cmd' -WorkingDirectory 'C:\\unykorn-electron'",
         "presentation": { "reveal": "silent" },
+        "problemMatcher": []
+      },
+      {
+        "label": "Solidity: Build Active Project (forge build)",
+        "type": "shell",
+        "command": "forge build",
+        "options": { "cwd": "${workspaceFolder}" },
+        "group": "build",
+        "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+        "problemMatcher": []
+      },
+      {
+        "label": "Solidity: Test Active Project (forge test -vvv)",
+        "type": "shell",
+        "command": "forge test -vvv",
+        "options": { "cwd": "${workspaceFolder}" },
+        "group": "test",
+        "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+        "problemMatcher": []
+      },
+      {
+        "label": "Solidity: Test Smart Contract Builder",
+        "type": "shell",
+        "command": "forge test -vvv",
+        "options": { "cwd": "C:\\Users\\Kevan\\dev\\smart-contract-builder" },
+        "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+        "problemMatcher": []
+      },
+      {
+        "label": "Solidity: Test X20m & RWA OS Contracts",
+        "type": "shell",
+        "command": "Write-Host '=== X20m ==='; Push-Location C:\\Users\\Kevan\\X20m\\contracts; forge test; Pop-Location; Write-Host '=== UnyKorn RWA OS ==='; Push-Location C:\\Users\\Kevan\\dev\\unykorn-rwa-os\\contracts; forge test; Pop-Location",
+        "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+        "problemMatcher": []
+      },
+      {
+        "label": "Solidity: Start Local Anvil Test Chain (:8545)",
+        "type": "shell",
+        "command": "anvil --host 127.0.0.1 --port 8545",
+        "presentation": { "reveal": "always", "panel": "dedicated" },
         "problemMatcher": []
       }
     ]
