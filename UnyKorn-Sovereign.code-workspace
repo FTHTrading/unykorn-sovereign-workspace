@@ -57,7 +57,11 @@
       "path": "C:\\Users\\Kevan\\unykorn-vault-signer"
     },
     {
-      "name": "15 - All Active Dev Repos",
+      "name": "15 - FTH Quantum (Entropy & Collateral)",
+      "path": "C:\\Users\\Kevan\\dev\\quantum"
+    },
+    {
+      "name": "16 - All Active Dev Repos",
       "path": "C:\\Users\\Kevan\\dev"
     }
   ],
@@ -273,6 +277,13 @@
         "type": "shell",
         "command": "node C:\\Unykorn-Brain\\_ops\\sovereign-prompt-compiler.mjs \"${input:desiredOutcome}\"",
         "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+        "problemMatcher": []
+      },
+      {
+        "label": "Quantum: 1-Click Full Stack Boot & Handshake",
+        "type": "shell",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Unykorn-Brain\\_ops\\launch-system.ps1 -NoOpenUI",
+        "presentation": { "reveal": "always", "panel": "shared", "clear": true },
         "problemMatcher": []
       }
     ],

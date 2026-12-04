@@ -39,6 +39,7 @@
       "control_api": "http://127.0.0.1:4402/health",
       "chuck_avatar": "http://127.0.0.1:4403/",
       "command_center": "http://127.0.0.1:4410/health",
+      "quantum_adapter": "http://127.0.0.1:4420/health",
       "war_room": "http://127.0.0.1:8765/",
       "unykorn_brain": "http://127.0.0.1:8796/"
     },
