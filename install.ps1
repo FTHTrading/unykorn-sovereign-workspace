@@ -56,6 +56,10 @@ Install-ConfigWithBackup (Join-Path $RepoRoot "rust\NEW-SKR-ASSET-INTAKE.md") (J
 Install-ConfigWithBackup (Join-Path $RepoRoot "vscode\mcp.json") "$env:APPDATA\Code\User\mcp.json"
 Install-ConfigWithBackup (Join-Path $RepoRoot "vscode\cline_mcp_settings.json") "$env:APPDATA\Code\User\globalStorage\saoudrizwan.claude-dev\settings\cline_mcp_settings.json"
 Install-ConfigWithBackup (Join-Path $RepoRoot "vscode\roo_mcp_settings.json") "$env:APPDATA\Code\User\globalStorage\rooveterinaryinc.roo-cline\settings\mcp_settings.json"
+$PromptsDir = "$env:APPDATA\Code\User\prompts"
+New-Item -ItemType Directory -Path $PromptsDir -Force | Out-Null
+Copy-Item (Join-Path $RepoRoot "vscode\agents\*.agent.md") $PromptsDir -Force
+Write-Host "  Installed 5 UnyKorn Sovereign VS Code Chat Agents into: $PromptsDir"
 
 Write-Host "=== 4. Creating Clickable Desktop Shortcuts ===" -ForegroundColor DarkYellow
 $IconIco = Join-Path $AssetsDir "sovereign-icon.ico"
