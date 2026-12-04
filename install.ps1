@@ -60,7 +60,11 @@ Install-ConfigWithBackup (Join-Path $RepoRoot "vscode\roo_mcp_settings.json") "$
 $PromptsDir = "$env:APPDATA\Code\User\prompts"
 New-Item -ItemType Directory -Path $PromptsDir -Force | Out-Null
 Copy-Item (Join-Path $RepoRoot "vscode\agents\*.agent.md") $PromptsDir -Force
-Write-Host "  Installed 5 UnyKorn Sovereign VS Code Chat Agents into: $PromptsDir"
+Copy-Item (Join-Path $RepoRoot "vscode\sovereign-intent-protocol.instructions.md") $PromptsDir -Force
+Install-ConfigWithBackup (Join-Path $RepoRoot "prompt-compiler\00-prompt-compiler-first.md") "$env:USERPROFILE\.continue\rules\00-prompt-compiler-first.md"
+Install-ConfigWithBackup (Join-Path $RepoRoot "vscode\CLAUDE.md") (Join-Path $BrainRoot "CLAUDE.md")
+Install-ConfigWithBackup (Join-Path $RepoRoot "vscode\copilot-instructions.md") (Join-Path $BrainRoot ".github\copilot-instructions.md")
+Write-Host "  Installed VS Code 4-Layer Intent-Compiled Protocol & Sovereign Chat Agents"
 
 Write-Host "=== 4. Creating Clickable Desktop Shortcuts ===" -ForegroundColor DarkYellow
 $IconIco = Join-Path $AssetsDir "sovereign-icon.ico"

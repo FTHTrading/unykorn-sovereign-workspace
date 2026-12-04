@@ -1,19 +1,11 @@
 ---
-name: UnyKorn Prompt-Compiler-First Law (NEVER Build From Raw Conversation)
-description: Mandatory system-wide rule enforcing that every build request is first compiled into an elite, cross-checked execution prompt before any code or infrastructure change is made.
+name: UnyKorn 4-Layer Intent-Compiled Protocol (NEVER Build From Chat)
+description: Mandatory system-wide protocol enforcing User-Only Intent Extraction, Canonical IntentSpec versioning, Stateless Prompt Compilation (history=NONE), and Deterministic Pre-Flight Gates before any build.
 ---
 
-# MANDATORY LAW: NEVER BUILD DIRECTLY FROM RAW CONVERSATION
+# MANDATORY VS CODE PROTOCOL: 4-LAYER INTENT-COMPILED PIPELINE
 
-For EVERY build, feature, contract, Rust crate, SKR, integration, or infrastructure request:
-
-1. **STOP & COMPILE FIRST:** Never jump straight into editing files or writing code from casual conversation.
-2. **TURN DESIRED OUTCOME INTO AN ELITE EXECUTION PROMPT:**
-   Run (or produce the exact 6-section output of) `node C:\Unykorn-Brain\_ops\sovereign-prompt-compiler.mjs "<desired outcome>"`:
-   - **Section 1 — Objective & Exact Deliverables:** Zero ambiguity, measurable outputs.
-   - **Section 2 — Live System & Repo Cross-Check:** Inspect `C:\Unykorn-Brain\_ops\deployed-registry.json` and `C:\Unykorn-Brain\UnyKorn-Sovereign.code-workspace` first so existing contracts, crates, and services are reused instead of rebuilt.
-   - **Section 3 — Connectors, MCPs, Add-Ons & Plugins:** Explicitly list and verify every required MCP server (`unykorn-control`, `github`, `cloudflare`, `stripe`, `zoho-workplace`, `genesis402`, `btc402`), port, env var (`HF_HOME=C:\Users\Kevan\.cache\huggingface`), ABI, and plugin dependency.
-   - **Section 4 — Non-Negotiable Invariants:** Rails-Not-Vaults (non-custodial), integer-only financial math (`uint256`/`u128`/`bigint`), zero mocked production data, feature branch only (never `main`), Kevan Hold Rule (`APPROVE <id>`), and passphrase isolation via `unykorn-vault-signer`.
-   - **Section 5 — Ordered Atomic Implementation Plan.**
-   - **Section 6 — Cross-Check & Pass/Fail Verification Matrix:** Exact `forge test`, `cargo test`, `cargo clippy`, `node --test`, live endpoint health probes, and secret hygiene scan commands.
-3. **BUILD STRICTLY FROM THE COMPILED PROMPT:** Only execute code/changes after the compiled prompt is generated, cross-checked against all connectors/plugins, and saved in `C:\Unykorn-Brain\_ops\compiled-prompts\`.
+1. **Layer 1 — User-Only Intent Extractor:** Ignore prior AI chatter. Extract `goal`, `domains`, `constraints`, `target_systems`, and `ambiguities`. Never guess missing parameters.
+2. **Layer 2 — Canonical Intent Store:** Run `node C:\Unykorn-Brain\_ops\sovereign-prompt-compiler.mjs "<desired outcome>"` to persist a versioned, SHA-256 stamped `IntentSpec` in `C:\Unykorn-Brain\_ops\intent-store\`.
+3. **Layer 3 — Stateless Compiler (`history: "NONE"`):** Execute strictly from the compiled prompt in `C:\Unykorn-Brain\_ops\compiled-prompts\` cross-checked against `C:\Unykorn-Brain\_ops\deployed-registry.json` and `UnyKorn-Sovereign.code-workspace`.
+4. **Layer 4 — Deterministic Pre-Flight Gate & Kevan Hold Rule:** Halt on `HOLD_FOR_AMBIGUITY_RESOLUTION`. Enforce Rails-Not-Vaults, integer-only math (`uint256`/`u128`/`bigint`), zero mocked data, feature branch only, `APPROVE <id>` for mainnet/outbound/value transfers, and interactive passphrase signing via `unykorn-vault-signer`.
