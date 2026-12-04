@@ -292,6 +292,13 @@
         "command": "powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Unykorn-Brain\\_ops\\init-protocol.ps1 -TargetRepo \"${workspaceFolder}\"",
         "presentation": { "reveal": "always", "panel": "shared", "clear": true },
         "problemMatcher": []
+      },
+      {
+        "label": "Sovereign: Open 6-Stage Protocol State Machine Visualizer",
+        "type": "shell",
+        "command": "Start-Process 'C:\\Unykorn-Brain\\_ops\\protocol-visualizer.html'",
+        "presentation": { "reveal": "silent" },
+        "problemMatcher": []
       }
     ],
     "inputs": [
