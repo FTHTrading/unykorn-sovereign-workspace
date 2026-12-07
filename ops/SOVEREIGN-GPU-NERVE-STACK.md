@@ -21,7 +21,7 @@ money: enabler - local RTX 5090 GPU inference, zero-refusal weights, and autonom
 - `OLLAMA_MAX_LOADED_MODELS=1`
 - `OLLAMA_NUM_GPU=99`
 - `OLLAMA_CONTEXT_LENGTH=65536`
-- `OLLAMA_MODELS=C:\Users\Kevan\.ollama\models`
+- `OLLAMA_MODELS=$env:USERPROFILE\.ollama\models`
 
 ### Installed Local & Abliterated Models
 | Model Tag | Size | Role |
@@ -35,10 +35,10 @@ money: enabler - local RTX 5090 GPU inference, zero-refusal weights, and autonom
 | `nomic-embed-text:latest` | 274 MB | Local vector embeddings |
 
 ### OBLITERATUS Local Ablation Environment
-- **Repo:** `C:\Users\Kevan\OBLITERATUS`
-- **Venv:** `C:\Users\Kevan\OBLITERATUS\.venv` (Python 3.11)
+- **Repo:** `$env:USERPROFILE\OBLITERATUS`
+- **Venv:** `$env:USERPROFILE\OBLITERATUS\.venv` (Python 3.11)
 - **Verified Runtime:** `obliteratus 0.9.0` · `torch 2.11.0+cu128` · `CUDA: True (NVIDIA GeForce RTX 5090 Laptop GPU)`
-- **Storage Warning:** `HF_HOME` currently points to `I:\AI_SYSTEMS\HuggingFace` (`I:` has <10 GB free). Set `HF_HOME=C:\Users\Kevan\.cache\huggingface` (`C:` has ~292 GB free) before downloading large Hugging Face checkpoints.
+- **Storage Warning:** `HF_HOME` currently points to `I:\AI_SYSTEMS\HuggingFace` (`I:` has <10 GB free). Set `HF_HOME=$env:USERPROFILE\.cache\huggingface` (`C:` has ~292 GB free) before downloading large Hugging Face checkpoints.
 - **VRAM Sizing:** 7B–14B models run FP16/BF16 natively in 24 GB VRAM; 27B–32B models require 4-bit/8-bit loading or `device_map="auto"` into 64 GB RAM, then GGUF quantization (`Q4_K_M`/`Q5_K_M`) into Ollama.
 
 ---
@@ -53,7 +53,7 @@ money: enabler - local RTX 5090 GPU inference, zero-refusal weights, and autonom
 | **Hermes Model Router** | `http://127.0.0.1:4000/v1` (`hermes-orchestrator`, `hermes-coder`) | PM2 (`hermes-model-router`) |
 | **UnyKorn Control API** | `http://127.0.0.1:4402/health` | PM2 (`uc-control-api`) |
 | **UnyKorn Brain (3D Cockpit)** | `http://127.0.0.1:8796/` | PM2 (`unykorn-brain`) |
-| **MCP & Swarm Workers** | 44 PM2 processes (`fth-mcp-hub`, `swarm-probe`, `swarm-executor`, `uc-finn`, `uc-hobbs`, `uc-super-agent-runner`) | PM2 (`C:\Users\Kevan\.pm2\dump.pm2`) |
+| **MCP & Swarm Workers** | 44 PM2 processes (`fth-mcp-hub`, `swarm-probe`, `swarm-executor`, `uc-finn`, `uc-hobbs`, `uc-super-agent-runner`) | PM2 (`$env:USERPROFILE\.pm2\dump.pm2`) |
 
 ---
 
@@ -85,7 +85,7 @@ Start-ScheduledTask -TaskName "OpenClaw Gateway"
 pm2 resurrect
 
 # 3. Verify OBLITERATUS CUDA binding
-& C:\Users\Kevan\OBLITERATUS\.venv\Scripts\python.exe -c "import torch, obliteratus; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+& $env:USERPROFILE\OBLITERATUS\.venv\Scripts\python.exe -c "import torch, obliteratus; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0))"
 
 # 4. Smoke-test local GPU OpenAI endpoint
 curl.exe -s http://127.0.0.1:11434/v1/chat/completions -H "Content-Type: application/json" -d "{\"model\":\"qwen3:30b-a3b\",\"messages\":[{\"role\":\"user\",\"content\":\"Respond with OK only.\"}],\"stream\":false}"

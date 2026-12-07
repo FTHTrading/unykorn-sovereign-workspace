@@ -1,5 +1,5 @@
 // UnyKorn Quantum Adapter Service (127.0.0.1:4420)
-// Thin, schema-validated HTTP boundary wrapping FTHTrading/quantum (C:\Users\Kevan\dev\quantum).
+// Thin, schema-validated HTTP boundary wrapping FTHTrading/quantum ($HOME/dev/quantum).
 // Exposes strictly 3 primitives: GET /health, GET /capabilities, POST /execute.
 // Zero mocked production data; never exposes secret values; enforces Kevan Hold Rule on broadcasts.
 
@@ -8,15 +8,17 @@ import { execFile } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
+import { homedir } from 'node:os';
+const HOME = process.env.USERPROFILE || homedir();
 
 const execFileAsync = promisify(execFile);
 
 const HOST = '127.0.0.1';
 const PORT = Number(process.env.QUANTUM_ADAPTER_PORT || 4420);
-const QUANTUM_ROOT = process.env.QUANTUM_ROOT || 'C:\\Users\\Kevan\\dev\\quantum';
-const PYTHON_EXE = existsSync('C:\\Users\\Kevan\\OBLITERATUS\\.venv\\Scripts\\python.exe')
-  ? 'C:\\Users\\Kevan\\OBLITERATUS\\.venv\\Scripts\\python.exe'
-  : 'C:\\Users\\Kevan\\AppData\\Local\\Programs\\Python\\Python311\\python.exe';
+const QUANTUM_ROOT = process.env.QUANTUM_ROOT || `${HOME}\\dev\\quantum`;
+const PYTHON_EXE = existsSync(`${HOME}\\OBLITERATUS\\.venv\\Scripts\\python.exe`)
+  ? `${HOME}\\OBLITERATUS\\.venv\\Scripts\\python.exe`
+  : `${HOME}\\AppData\\Local\\Programs\\Python\\Python311\\python.exe`;
 
 const ALLOWED_ACTIONS = new Set([
   'inspect_sources',

@@ -7,7 +7,7 @@
 $ErrorActionPreference = "Stop"
 $RepoRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $RepoRoot
-$env:PATH = "C:\Users\Kevan\.foundry\bin;C:\Users\Kevan\.cargo\bin;$env:PATH"
+$env:PATH = "$env:USERPROFILE\.foundry\bin;$env:USERPROFILE\.cargo\bin;$env:PATH"
 
 Write-Host "=== [P5] SECRET HYGIENE SCAN ===" -ForegroundColor DarkYellow
 $hits = Get-ChildItem $RepoRoot -Recurse -File -ErrorAction SilentlyContinue |

@@ -8,10 +8,12 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { homedir } from 'node:os';
+const HOME = process.env.USERPROFILE || homedir();
 
 export const REGISTRY_PATH = 'C:\\Unykorn-Brain\\_ops\\deployed-registry.json';
 export const WORKSPACE_PATH = 'C:\\Unykorn-Brain\\UnyKorn-Sovereign.code-workspace';
-export const VSCODE_MCP_PATH = 'C:\\Users\\Kevan\\AppData\\Roaming\\Code\\User\\mcp.json';
+export const VSCODE_MCP_PATH = `${HOME}\\AppData\\Roaming\\Code\\User\\mcp.json`;
 export const INTENT_STORE_DIR = 'C:\\Unykorn-Brain\\_ops\\intent-store';
 export const OUTPUT_DIR = 'C:\\Unykorn-Brain\\_ops\\compiled-prompts';
 export const DEFAULT_MODEL = process.env.PROMPT_COMPILER_MODEL || 'qwen3:30b-a3b';
@@ -51,7 +53,7 @@ export function gatherLiveSystemContext() {
     mcp_servers: Object.keys(vscodeMcp.servers || {}),
     solidity_projects: registry.solidity_projects || [],
     rust_projects: registry.rust_projects || [],
-    vault_signer: registry.local_operator_desk?.vault_signer || 'C:\\Users\\Kevan\\unykorn-vault-signer',
+    vault_signer: registry.local_operator_desk?.vault_signer || `${HOME}\\unykorn-vault-signer`,
   };
 }
 
@@ -88,9 +90,9 @@ export function extractUserIntent(rawInput, ctx) {
   }
 
   const infraTargets = [];
-  if (domains.includes('solidity')) infraTargets.push('C:\\Users\\Kevan\\dev\\smart-contract-builder\\src\\', 'test\\*.t.sol', 'script\\Deploy*.s.sol');
-  if (domains.includes('rust-pqc')) infraTargets.push('C:\\Users\\Kevan\\dev\\blockchain\\unykorn-dna-engine\\src\\');
-  if (domains.includes('infra-web-mcp')) infraTargets.push('C:\\Users\\Kevan\\unykorn-control\\command-center\\server.js');
+  if (domains.includes('solidity')) infraTargets.push(`${HOME}\\dev\\smart-contract-builder\\src\\`, 'test\\*.t.sol', 'script\\Deploy*.s.sol');
+  if (domains.includes('rust-pqc')) infraTargets.push(`${HOME}\\dev\\blockchain\\unykorn-dna-engine\\src\\`);
+  if (domains.includes('infra-web-mcp')) infraTargets.push(`${HOME}\\unykorn-control\\command-center\\server.js`);
   if (domains.includes('gpu-ai')) infraTargets.push('C:\\Unykorn-Brain\\_ops\\sovereign-guardrails.mjs');
   if (!infraTargets.length) infraTargets.push('C:\\Unykorn-Brain\\_ops\\');
 

@@ -4,7 +4,7 @@
     Drops the universal UnyKorn .protocol/ scaffold (GOAL-LEDGER.md, audit.json, contract.schema.json, verify.ps1, launch.ps1)
     into any target repository without overwriting existing files unless -Force is passed.
 .EXAMPLE
-    .\init-protocol.ps1 -TargetRepo C:\Users\Kevan\dev\smart-contract-builder
+    .\init-protocol.ps1 -TargetRepo $env:USERPROFILE\dev\smart-contract-builder
 #>
 param(
     [Parameter(Mandatory=$true)][string]$TargetRepo,
