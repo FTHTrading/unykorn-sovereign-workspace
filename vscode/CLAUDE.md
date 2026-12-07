@@ -13,7 +13,7 @@
    - **Integer-Only Math** (`uint256` in Solidity, `u128`/`i128` in Rust, `bigint` in TS/JS)
    - **Zero Mocked Production Data**
    - **Feature Branch Only** (never modify `main` directly)
-   - **Kevan Hold Rule (`APPROVE <id>`)** & **Passphrase Isolation** (`C:\Users\Kevan\unykorn-vault-signer`)
+   - **Kevan Hold Rule (`APPROVE <id>`)** & **Passphrase Isolation** (`$env:USERPROFILE\unykorn-vault-signer`)
 4. **Verify Before Done:** Run `forge test -vvv` / `cargo test` / `cargo clippy` / `node --test` + secret hygiene scan and report real pass/fail output.
 5. **Enforce P1–P6 & Two-Tier Routing:**
    - **P1** Audit Before Intent (`.protocol/audit.json`) · **P2** Spec-as-Source & Context Flush (`GOAL-LEDGER.md`) · **P3** Contract-First Adapter (`/health`, `/capabilities`, `/execute`) · **P4** Stateless Subagents (`history: NONE`) · **P5** `REQ-ID` Traceability & Proof-Before-Done (`.protocol/verify.ps1`) · **P6** Dual Hold Gates (**Gate A** before code, **Gate B** before merge/deploy) + 1-click launcher.

@@ -7,7 +7,7 @@ $ErrorActionPreference = "Stop"
 $RepoRoot = $PSScriptRoot
 
 Write-Host "=== 1. Enforcing HF_HOME on C: and RTX 5090 Ollama GPU Flags ===" -ForegroundColor DarkYellow
-$HfHome = "C:\Users\Kevan\.cache\huggingface"
+$HfHome = "$env:USERPROFILE\.cache\huggingface"
 New-Item -ItemType Directory -Path $HfHome -Force | Out-Null
 [Environment]::SetEnvironmentVariable("HF_HOME", $HfHome, "User")
 [Environment]::SetEnvironmentVariable("OLLAMA_FLASH_ATTENTION", "1", "User")

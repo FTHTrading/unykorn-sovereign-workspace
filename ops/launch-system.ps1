@@ -12,8 +12,8 @@ param(
     [switch]$NoOpenUI
 )
 $ErrorActionPreference = "Stop"
-$env:PATH = "C:\Users\Kevan\.foundry\bin;C:\Users\Kevan\.cargo\bin;C:\Users\Kevan\AppData\Local\Programs\Ollama;$env:APPDATA\npm;$env:PATH"
-$env:HF_HOME = "C:\Users\Kevan\.cache\huggingface"
+$env:PATH = "$env:USERPROFILE\.foundry\bin;$env:USERPROFILE\.cargo\bin;$env:USERPROFILE\AppData\Local\Programs\Ollama;$env:APPDATA\npm;$env:PATH"
+$env:HF_HOME = "$env:USERPROFILE\.cache\huggingface"
 
 Write-Host "=== [1/4] PRE-FLIGHT CHECK (GPU, HF_HOME, DISK) ===" -ForegroundColor DarkYellow
 $guardJson = node C:\Unykorn-Brain\_ops\sovereign-guardrails.mjs | ConvertFrom-Json
@@ -28,7 +28,7 @@ Write-Host "=== [2/4] BOOT SEQUENCE (OLLAMA -> GATEWAY -> QUANTUM ADAPTER -> PM2
 try { Invoke-WebRequest -Uri http://127.0.0.1:11434/api/version -TimeoutSec 2 -UseBasicParsing | Out-Null }
 catch {
     Write-Host "  Starting Ollama..." -ForegroundColor Yellow
-    Start-Process "C:\Users\Kevan\AppData\Local\Programs\Ollama\ollama.exe" -ArgumentList "serve" -WindowStyle Hidden
+    Start-Process "$env:USERPROFILE\AppData\Local\Programs\Ollama\ollama.exe" -ArgumentList "serve" -WindowStyle Hidden
     Start-Sleep -Seconds 3
 }
 
@@ -93,14 +93,14 @@ Write-Host "  OK: Quantum Adapter -> FTHTrading/quantum ($($execRes.count) Solid
 
 Write-Host "=== [4/4] LAUNCHING SOVEREIGN INTERFACE ===" -ForegroundColor DarkYellow
 if (-not $NoOpenUI) {
-    $codeExe = "C:\Users\Kevan\AppData\Local\Programs\Microsoft VS Code\Code.exe"
+    $codeExe = "$env:USERPROFILE\AppData\Local\Programs\Microsoft VS Code\Code.exe"
     if (Test-Path $codeExe) {
         Start-Process -FilePath $codeExe -ArgumentList "`"C:\Unykorn-Brain\UnyKorn-Sovereign.code-workspace`""
     }
     if ($WithTrio) {
-        Start-Process -FilePath "C:\Users\Kevan\unykorn-control\node_modules\electron\dist\electron.exe" `
-            -ArgumentList "`"C:\Users\Kevan\unykorn-control\command-center\launch-avatar.cjs`" --persona=trio" `
-            -WorkingDirectory "C:\Users\Kevan\unykorn-control\command-center"
+        Start-Process -FilePath "$env:USERPROFILE\unykorn-control\node_modules\electron\dist\electron.exe" `
+            -ArgumentList "`"$env:USERPROFILE\unykorn-control\command-center\launch-avatar.cjs`" --persona=trio" `
+            -WorkingDirectory "$env:USERPROFILE\unykorn-control\command-center"
     }
 }
 Write-Host "ALL SYSTEMS GREEN — UNYKORN SOVEREIGN + QUANTUM STACK LIVE." -ForegroundColor Green

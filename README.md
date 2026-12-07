@@ -7,12 +7,12 @@ One-click setup for your **VS Code Sovereign Command Workspace** — wiring your
 ## One-Click Install (Windows / PowerShell)
 
 ```powershell
-git clone https://github.com/FTHTrading/unykorn-sovereign-workspace.git C:\Users\Kevan\dev\unykorn-sovereign-workspace
-powershell -ExecutionPolicy Bypass -File C:\Users\Kevan\dev\unykorn-sovereign-workspace\install.ps1
+git clone https://github.com/FTHTrading/unykorn-sovereign-workspace.git $env:USERPROFILE\dev\unykorn-sovereign-workspace
+powershell -ExecutionPolicy Bypass -File $env:USERPROFILE\dev\unykorn-sovereign-workspace\install.ps1
 ```
 
 That single command:
-1. Locks `HF_HOME` to `C:\Users\Kevan\.cache\huggingface` and enables optimal RTX 5090 Ollama flags (`Flash Attention`, `q8_0` KV cache, `2` co-resident models).
+1. Locks `HF_HOME` to `$env:USERPROFILE\.cache\huggingface` and enables optimal RTX 5090 Ollama flags (`Flash Attention`, `q8_0` KV cache, `2` co-resident models).
 2. Installs the unified VS Code workspace (`UnyKorn-Sovereign.code-workspace`) with 7 built-in one-click Tasks.
 3. Configures **Continue**, **Cline**, **Roo Code**, and native **VS Code MCP** to talk directly to your local RTX 5090 models and `unykorn-control` MCP server (no dead LM Studio entries, zero secrets stored).
 4. Installs `sovereign-guardrails.mjs` and the custom Obsidian/Molten Copper Desktop shortcuts (`UnyKorn Sovereign VS Code.lnk`, `Sovereign Command UI.lnk`, `OBLITERATUS RTX 5090.lnk`, `Sovereign Guardrails Check.lnk`).

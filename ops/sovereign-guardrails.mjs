@@ -6,12 +6,14 @@ import { execFile } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync, appendFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { homedir } from 'node:os';
+const HOME = process.env.USERPROFILE || homedir();
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const REPAIR_STATE_PATH = join(HERE, 'sovereign-repair-state.json');
 export const REPAIR_LOG_PATH = join(HERE, 'sovereign-repair.jsonl');
 
-export const TARGET_HF_HOME = 'C:\\Users\\Kevan\\.cache\\huggingface';
+export const TARGET_HF_HOME = `${HOME}\\.cache\\huggingface`;
 export const DEFAULT_THRESHOLDS = {
   minVram30bMib: 18000,
   minVramObliteratus14bMib: 16000,
@@ -160,7 +162,7 @@ export async function probeCacheAndDisk(thresholds = DEFAULT_THRESHOLDS) {
 }
 
 export async function probePm2() {
-  const npmBin = join(process.env.APPDATA || 'C:\\Users\\Kevan\\AppData\\Roaming', 'npm');
+  const npmBin = join(process.env.APPDATA || `${HOME}\\AppData\\Roaming`, 'npm');
   const pm2Js = join(npmBin, 'node_modules', 'pm2', 'bin', 'pm2');
   const res = await runExec(process.execPath, [pm2Js, 'jlist'], {
     timeout: 12000,
@@ -211,8 +213,8 @@ export function evaluatePreflight(telemetry, jobTag = 'standard', thresholds = D
     }
     if (telemetry.gpu.lm_studio_active) blockers.push('LM Studio.exe conflict detected during gpu-heavy pre-flight');
   } else if (jobTag === 'abliteration') {
-    if (!existsSync('C:\\Users\\Kevan\\OBLITERATUS\\.venv\\Scripts\\python.exe')) {
-      blockers.push('OBLITERATUS venv missing at C:\\Users\\Kevan\\OBLITERATUS\\.venv');
+    if (!existsSync(`${HOME}\\OBLITERATUS\\.venv\\Scripts\\python.exe`)) {
+      blockers.push('OBLITERATUS venv missing at ${HOME}\\OBLITERATUS\\.venv');
     }
     if (telemetry.gpu.free_mib < thresholds.minVramObliteratus14bMib) {
       blockers.push(`Free VRAM (${telemetry.gpu.free_mib} MiB) below 14B ablation threshold (${thresholds.minVramObliteratus14bMib} MiB)`);
@@ -310,7 +312,7 @@ export async function runBoundedSelfRepair(thresholds = DEFAULT_THRESHOLDS) {
   }
 
   const svcMap = Object.fromEntries(before.services.map((s) => [s.key, s]));
-  const npmBin = join(process.env.APPDATA || 'C:\\Users\\Kevan\\AppData\\Roaming', 'npm');
+  const npmBin = join(process.env.APPDATA || `${HOME}\\AppData\\Roaming`, 'npm');
   const pm2Cmd = join(npmBin, 'pm2.cmd');
 
   // 2. Recover OpenClaw Gateway via persistent Scheduled Task
@@ -321,7 +323,7 @@ export async function runBoundedSelfRepair(thresholds = DEFAULT_THRESHOLDS) {
 
   // 3. Recover Ollama if unreachable
   if (!svcMap.ollama?.ok) {
-    const r = await runExec('powershell.exe', ['-NoProfile', '-Command', 'Start-Process "C:\\Users\\Kevan\\AppData\\Local\\Programs\\Ollama\\ollama.exe" -ArgumentList "serve" -WindowStyle Hidden']);
+    const r = await runExec('powershell.exe', ['-NoProfile', '-Command', `Start-Process "${HOME}\\AppData\\Local\\Programs\\Ollama\\ollama.exe" -ArgumentList "serve" -WindowStyle Hidden`]);
     actions.push({ target: 'ollama', action: 'start_ollama_serve', ok: r.ok });
   }
 

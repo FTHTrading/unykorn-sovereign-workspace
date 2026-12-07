@@ -24,7 +24,7 @@ Treat conversation strictly as an **input signal**, NEVER as system state. Befor
 
 ## Layer 4 — Deterministic Pre-Flight Gate & Kevan Hold Rule
 - If `gate_status` is `HOLD_FOR_AMBIGUITY_RESOLUTION`, STOP and ask Kevan only for the exact missing variables.
-- Enforce **Rails, Not Vaults** (non-custodial only), **integer-only math** (`uint256` / `u128` / `bigint`), **zero mocked production data**, **feature branch only** (never edit `main`), and **passphrase isolation** (`C:\Users\Kevan\unykorn-vault-signer` — never put passphrases/keys in chat).
+- Enforce **Rails, Not Vaults** (non-custodial only), **integer-only math** (`uint256` / `u128` / `bigint`), **zero mocked production data**, **feature branch only** (never edit `main`), and **passphrase isolation** (`$env:USERPROFILE\unykorn-vault-signer` — never put passphrases/keys in chat).
 - Stage all mainnet broadcasts, mints, outbound emails, or value transfers for explicit `APPROVE <id>`.
 - Always finish with exact pass/fail verification (`forge test -vvv`, `cargo test`, `cargo clippy`, `node --test`, live endpoint health, and secret hygiene scan).
 

@@ -5,10 +5,10 @@
       "type": "stdio",
       "command": "node",
       "args": [
-        "C:\\Users\\Kevan\\unykorn-control\\control\\unykorn-mcp-server.js"
+        "${env:USERPROFILE}\\unykorn-control\\control\\unykorn-mcp-server.js"
       ],
       "env": {
-        "HF_HOME": "C:\\Users\\Kevan\\.cache\\huggingface"
+        "HF_HOME": "${env:USERPROFILE}\\.cache\\huggingface"
       }
     },
     "evalstate/hf-mcp-server": {
